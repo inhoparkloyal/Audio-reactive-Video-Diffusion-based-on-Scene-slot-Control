@@ -1,0 +1,2329 @@
+name: "ResNet-152-Places365"
+input: "data"
+input_shape { dim: 1 dim: 3 dim: 224 dim: 224 }
+layer { name: "conv1" type: "Convolution" bottom: "data" top: "conv1"
+  convolution_param {
+    num_output: 64 kernel_size: 7 stride: 2 pad: 3
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn1" type: "BatchNorm" bottom: "conv1" top: "conv1"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale1" type: "Scale" bottom: "conv1" top: "conv1"
+  scale_param { bias_term: true }
+}
+layer { name: "conv1_relu" type: "ReLU" bottom: "conv1" top: "conv1" }
+layer { name: "pool1" type: "Pooling" bottom: "conv1" top: "pool1"
+  pooling_param { pool: MAX kernel_size: 3 stride: 2 }
+}
+layer { name: "res2a_branch2a" type: "Convolution" bottom: "pool1" top: "res2a_branch2a"
+  convolution_param {
+    num_output: 64 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn2a_branch2a" type: "BatchNorm" bottom: "res2a_branch2a" top: "res2a_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale2a_branch2a" type: "Scale" bottom: "res2a_branch2a" top: "res2a_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res2a_branch2a_relu" type: "ReLU" bottom: "res2a_branch2a" top: "res2a_branch2a" }
+layer { name: "res2a_branch2b" type: "Convolution" bottom: "res2a_branch2a" top: "res2a_branch2b"
+  convolution_param {
+    num_output: 64 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn2a_branch2b" type: "BatchNorm" bottom: "res2a_branch2b" top: "res2a_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale2a_branch2b" type: "Scale" bottom: "res2a_branch2b" top: "res2a_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res2a_branch2b_relu" type: "ReLU" bottom: "res2a_branch2b" top: "res2a_branch2b" }
+layer { name: "res2a_branch2c" type: "Convolution" bottom: "res2a_branch2b" top: "res2a_branch2c"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn2a_branch2c" type: "BatchNorm" bottom: "res2a_branch2c" top: "res2a_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale2a_branch2c" type: "Scale" bottom: "res2a_branch2c" top: "res2a_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res2a_branch1" type: "Convolution" bottom: "pool1" top: "res2a_branch1"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn2a_branch1" type: "BatchNorm" bottom: "res2a_branch1" top: "res2a_branch1"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale2a_branch1" type: "Scale" bottom: "res2a_branch1" top: "res2a_branch1"
+  scale_param { bias_term: true }
+}
+layer { name: "res2a" type: "Eltwise" bottom: "res2a_branch2c" bottom: "res2a_branch1" top: "res2a"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res2a_relu" type: "ReLU" bottom: "res2a" top: "res2a" }
+layer { name: "res2b_branch2a" type: "Convolution" bottom: "res2a" top: "res2b_branch2a"
+  convolution_param {
+    num_output: 64 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn2b_branch2a" type: "BatchNorm" bottom: "res2b_branch2a" top: "res2b_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale2b_branch2a" type: "Scale" bottom: "res2b_branch2a" top: "res2b_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res2b_branch2a_relu" type: "ReLU" bottom: "res2b_branch2a" top: "res2b_branch2a" }
+layer { name: "res2b_branch2b" type: "Convolution" bottom: "res2b_branch2a" top: "res2b_branch2b"
+  convolution_param {
+    num_output: 64 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn2b_branch2b" type: "BatchNorm" bottom: "res2b_branch2b" top: "res2b_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale2b_branch2b" type: "Scale" bottom: "res2b_branch2b" top: "res2b_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res2b_branch2b_relu" type: "ReLU" bottom: "res2b_branch2b" top: "res2b_branch2b" }
+layer { name: "res2b_branch2c" type: "Convolution" bottom: "res2b_branch2b" top: "res2b_branch2c"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn2b_branch2c" type: "BatchNorm" bottom: "res2b_branch2c" top: "res2b_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale2b_branch2c" type: "Scale" bottom: "res2b_branch2c" top: "res2b_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res2b" type: "Eltwise" bottom: "res2b_branch2c" bottom: "res2a" top: "res2b"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res2b_relu" type: "ReLU" bottom: "res2b" top: "res2b" }
+layer { name: "res2c_branch2a" type: "Convolution" bottom: "res2b" top: "res2c_branch2a"
+  convolution_param {
+    num_output: 64 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn2c_branch2a" type: "BatchNorm" bottom: "res2c_branch2a" top: "res2c_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale2c_branch2a" type: "Scale" bottom: "res2c_branch2a" top: "res2c_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res2c_branch2a_relu" type: "ReLU" bottom: "res2c_branch2a" top: "res2c_branch2a" }
+layer { name: "res2c_branch2b" type: "Convolution" bottom: "res2c_branch2a" top: "res2c_branch2b"
+  convolution_param {
+    num_output: 64 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn2c_branch2b" type: "BatchNorm" bottom: "res2c_branch2b" top: "res2c_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale2c_branch2b" type: "Scale" bottom: "res2c_branch2b" top: "res2c_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res2c_branch2b_relu" type: "ReLU" bottom: "res2c_branch2b" top: "res2c_branch2b" }
+layer { name: "res2c_branch2c" type: "Convolution" bottom: "res2c_branch2b" top: "res2c_branch2c"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn2c_branch2c" type: "BatchNorm" bottom: "res2c_branch2c" top: "res2c_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale2c_branch2c" type: "Scale" bottom: "res2c_branch2c" top: "res2c_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res2c" type: "Eltwise" bottom: "res2c_branch2c" bottom: "res2b" top: "res2c"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res2c_relu" type: "ReLU" bottom: "res2c" top: "res2c" }
+layer { name: "res3a_branch2a" type: "Convolution" bottom: "res2c" top: "res3a_branch2a"
+  convolution_param {
+    num_output: 128 kernel_size: 1 stride: 2 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3a_branch2a" type: "BatchNorm" bottom: "res3a_branch2a" top: "res3a_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3a_branch2a" type: "Scale" bottom: "res3a_branch2a" top: "res3a_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res3a_branch2a_relu" type: "ReLU" bottom: "res3a_branch2a" top: "res3a_branch2a" }
+layer { name: "res3a_branch2b" type: "Convolution" bottom: "res3a_branch2a" top: "res3a_branch2b"
+  convolution_param {
+    num_output: 128 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3a_branch2b" type: "BatchNorm" bottom: "res3a_branch2b" top: "res3a_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3a_branch2b" type: "Scale" bottom: "res3a_branch2b" top: "res3a_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res3a_branch2b_relu" type: "ReLU" bottom: "res3a_branch2b" top: "res3a_branch2b" }
+layer { name: "res3a_branch2c" type: "Convolution" bottom: "res3a_branch2b" top: "res3a_branch2c"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3a_branch2c" type: "BatchNorm" bottom: "res3a_branch2c" top: "res3a_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3a_branch2c" type: "Scale" bottom: "res3a_branch2c" top: "res3a_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res3a_branch1" type: "Convolution" bottom: "res2c" top: "res3a_branch1"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 2 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3a_branch1" type: "BatchNorm" bottom: "res3a_branch1" top: "res3a_branch1"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3a_branch1" type: "Scale" bottom: "res3a_branch1" top: "res3a_branch1"
+  scale_param { bias_term: true }
+}
+layer { name: "res3a" type: "Eltwise" bottom: "res3a_branch2c" bottom: "res3a_branch1" top: "res3a"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res3a_relu" type: "ReLU" bottom: "res3a" top: "res3a" }
+layer { name: "res3b_branch2a" type: "Convolution" bottom: "res3a" top: "res3b_branch2a"
+  convolution_param {
+    num_output: 128 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3b_branch2a" type: "BatchNorm" bottom: "res3b_branch2a" top: "res3b_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3b_branch2a" type: "Scale" bottom: "res3b_branch2a" top: "res3b_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res3b_branch2a_relu" type: "ReLU" bottom: "res3b_branch2a" top: "res3b_branch2a" }
+layer { name: "res3b_branch2b" type: "Convolution" bottom: "res3b_branch2a" top: "res3b_branch2b"
+  convolution_param {
+    num_output: 128 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3b_branch2b" type: "BatchNorm" bottom: "res3b_branch2b" top: "res3b_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3b_branch2b" type: "Scale" bottom: "res3b_branch2b" top: "res3b_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res3b_branch2b_relu" type: "ReLU" bottom: "res3b_branch2b" top: "res3b_branch2b" }
+layer { name: "res3b_branch2c" type: "Convolution" bottom: "res3b_branch2b" top: "res3b_branch2c"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3b_branch2c" type: "BatchNorm" bottom: "res3b_branch2c" top: "res3b_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3b_branch2c" type: "Scale" bottom: "res3b_branch2c" top: "res3b_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res3b" type: "Eltwise" bottom: "res3b_branch2c" bottom: "res3a" top: "res3b"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res3b_relu" type: "ReLU" bottom: "res3b" top: "res3b" }
+layer { name: "res3c_branch2a" type: "Convolution" bottom: "res3b" top: "res3c_branch2a"
+  convolution_param {
+    num_output: 128 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3c_branch2a" type: "BatchNorm" bottom: "res3c_branch2a" top: "res3c_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3c_branch2a" type: "Scale" bottom: "res3c_branch2a" top: "res3c_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res3c_branch2a_relu" type: "ReLU" bottom: "res3c_branch2a" top: "res3c_branch2a" }
+layer { name: "res3c_branch2b" type: "Convolution" bottom: "res3c_branch2a" top: "res3c_branch2b"
+  convolution_param {
+    num_output: 128 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3c_branch2b" type: "BatchNorm" bottom: "res3c_branch2b" top: "res3c_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3c_branch2b" type: "Scale" bottom: "res3c_branch2b" top: "res3c_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res3c_branch2b_relu" type: "ReLU" bottom: "res3c_branch2b" top: "res3c_branch2b" }
+layer { name: "res3c_branch2c" type: "Convolution" bottom: "res3c_branch2b" top: "res3c_branch2c"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3c_branch2c" type: "BatchNorm" bottom: "res3c_branch2c" top: "res3c_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3c_branch2c" type: "Scale" bottom: "res3c_branch2c" top: "res3c_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res3c" type: "Eltwise" bottom: "res3c_branch2c" bottom: "res3b" top: "res3c"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res3c_relu" type: "ReLU" bottom: "res3c" top: "res3c" }
+layer { name: "res3d_branch2a" type: "Convolution" bottom: "res3c" top: "res3d_branch2a"
+  convolution_param {
+    num_output: 128 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3d_branch2a" type: "BatchNorm" bottom: "res3d_branch2a" top: "res3d_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3d_branch2a" type: "Scale" bottom: "res3d_branch2a" top: "res3d_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res3d_branch2a_relu" type: "ReLU" bottom: "res3d_branch2a" top: "res3d_branch2a" }
+layer { name: "res3d_branch2b" type: "Convolution" bottom: "res3d_branch2a" top: "res3d_branch2b"
+  convolution_param {
+    num_output: 128 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3d_branch2b" type: "BatchNorm" bottom: "res3d_branch2b" top: "res3d_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3d_branch2b" type: "Scale" bottom: "res3d_branch2b" top: "res3d_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res3d_branch2b_relu" type: "ReLU" bottom: "res3d_branch2b" top: "res3d_branch2b" }
+layer { name: "res3d_branch2c" type: "Convolution" bottom: "res3d_branch2b" top: "res3d_branch2c"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3d_branch2c" type: "BatchNorm" bottom: "res3d_branch2c" top: "res3d_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3d_branch2c" type: "Scale" bottom: "res3d_branch2c" top: "res3d_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res3d" type: "Eltwise" bottom: "res3d_branch2c" bottom: "res3c" top: "res3d"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res3d_relu" type: "ReLU" bottom: "res3d" top: "res3d" }
+layer { name: "res3e_branch2a" type: "Convolution" bottom: "res3d" top: "res3e_branch2a"
+  convolution_param {
+    num_output: 128 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3e_branch2a" type: "BatchNorm" bottom: "res3e_branch2a" top: "res3e_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3e_branch2a" type: "Scale" bottom: "res3e_branch2a" top: "res3e_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res3e_branch2a_relu" type: "ReLU" bottom: "res3e_branch2a" top: "res3e_branch2a" }
+layer { name: "res3e_branch2b" type: "Convolution" bottom: "res3e_branch2a" top: "res3e_branch2b"
+  convolution_param {
+    num_output: 128 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3e_branch2b" type: "BatchNorm" bottom: "res3e_branch2b" top: "res3e_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3e_branch2b" type: "Scale" bottom: "res3e_branch2b" top: "res3e_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res3e_branch2b_relu" type: "ReLU" bottom: "res3e_branch2b" top: "res3e_branch2b" }
+layer { name: "res3e_branch2c" type: "Convolution" bottom: "res3e_branch2b" top: "res3e_branch2c"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3e_branch2c" type: "BatchNorm" bottom: "res3e_branch2c" top: "res3e_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3e_branch2c" type: "Scale" bottom: "res3e_branch2c" top: "res3e_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res3e" type: "Eltwise" bottom: "res3e_branch2c" bottom: "res3d" top: "res3e"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res3e_relu" type: "ReLU" bottom: "res3e" top: "res3e" }
+layer { name: "res3f_branch2a" type: "Convolution" bottom: "res3e" top: "res3f_branch2a"
+  convolution_param {
+    num_output: 128 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3f_branch2a" type: "BatchNorm" bottom: "res3f_branch2a" top: "res3f_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3f_branch2a" type: "Scale" bottom: "res3f_branch2a" top: "res3f_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res3f_branch2a_relu" type: "ReLU" bottom: "res3f_branch2a" top: "res3f_branch2a" }
+layer { name: "res3f_branch2b" type: "Convolution" bottom: "res3f_branch2a" top: "res3f_branch2b"
+  convolution_param {
+    num_output: 128 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3f_branch2b" type: "BatchNorm" bottom: "res3f_branch2b" top: "res3f_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3f_branch2b" type: "Scale" bottom: "res3f_branch2b" top: "res3f_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res3f_branch2b_relu" type: "ReLU" bottom: "res3f_branch2b" top: "res3f_branch2b" }
+layer { name: "res3f_branch2c" type: "Convolution" bottom: "res3f_branch2b" top: "res3f_branch2c"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3f_branch2c" type: "BatchNorm" bottom: "res3f_branch2c" top: "res3f_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3f_branch2c" type: "Scale" bottom: "res3f_branch2c" top: "res3f_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res3f" type: "Eltwise" bottom: "res3f_branch2c" bottom: "res3e" top: "res3f"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res3f_relu" type: "ReLU" bottom: "res3f" top: "res3f" }
+layer { name: "res3g_branch2a" type: "Convolution" bottom: "res3f" top: "res3g_branch2a"
+  convolution_param {
+    num_output: 128 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3g_branch2a" type: "BatchNorm" bottom: "res3g_branch2a" top: "res3g_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3g_branch2a" type: "Scale" bottom: "res3g_branch2a" top: "res3g_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res3g_branch2a_relu" type: "ReLU" bottom: "res3g_branch2a" top: "res3g_branch2a" }
+layer { name: "res3g_branch2b" type: "Convolution" bottom: "res3g_branch2a" top: "res3g_branch2b"
+  convolution_param {
+    num_output: 128 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3g_branch2b" type: "BatchNorm" bottom: "res3g_branch2b" top: "res3g_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3g_branch2b" type: "Scale" bottom: "res3g_branch2b" top: "res3g_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res3g_branch2b_relu" type: "ReLU" bottom: "res3g_branch2b" top: "res3g_branch2b" }
+layer { name: "res3g_branch2c" type: "Convolution" bottom: "res3g_branch2b" top: "res3g_branch2c"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3g_branch2c" type: "BatchNorm" bottom: "res3g_branch2c" top: "res3g_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3g_branch2c" type: "Scale" bottom: "res3g_branch2c" top: "res3g_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res3g" type: "Eltwise" bottom: "res3g_branch2c" bottom: "res3f" top: "res3g"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res3g_relu" type: "ReLU" bottom: "res3g" top: "res3g" }
+layer { name: "res3h_branch2a" type: "Convolution" bottom: "res3g" top: "res3h_branch2a"
+  convolution_param {
+    num_output: 128 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3h_branch2a" type: "BatchNorm" bottom: "res3h_branch2a" top: "res3h_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3h_branch2a" type: "Scale" bottom: "res3h_branch2a" top: "res3h_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res3h_branch2a_relu" type: "ReLU" bottom: "res3h_branch2a" top: "res3h_branch2a" }
+layer { name: "res3h_branch2b" type: "Convolution" bottom: "res3h_branch2a" top: "res3h_branch2b"
+  convolution_param {
+    num_output: 128 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3h_branch2b" type: "BatchNorm" bottom: "res3h_branch2b" top: "res3h_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3h_branch2b" type: "Scale" bottom: "res3h_branch2b" top: "res3h_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res3h_branch2b_relu" type: "ReLU" bottom: "res3h_branch2b" top: "res3h_branch2b" }
+layer { name: "res3h_branch2c" type: "Convolution" bottom: "res3h_branch2b" top: "res3h_branch2c"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn3h_branch2c" type: "BatchNorm" bottom: "res3h_branch2c" top: "res3h_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale3h_branch2c" type: "Scale" bottom: "res3h_branch2c" top: "res3h_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res3h" type: "Eltwise" bottom: "res3h_branch2c" bottom: "res3g" top: "res3h"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res3h_relu" type: "ReLU" bottom: "res3h" top: "res3h" }
+layer { name: "res4a_branch2a" type: "Convolution" bottom: "res3h" top: "res4a_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 2 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4a_branch2a" type: "BatchNorm" bottom: "res4a_branch2a" top: "res4a_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4a_branch2a" type: "Scale" bottom: "res4a_branch2a" top: "res4a_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4a_branch2a_relu" type: "ReLU" bottom: "res4a_branch2a" top: "res4a_branch2a" }
+layer { name: "res4a_branch2b" type: "Convolution" bottom: "res4a_branch2a" top: "res4a_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4a_branch2b" type: "BatchNorm" bottom: "res4a_branch2b" top: "res4a_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4a_branch2b" type: "Scale" bottom: "res4a_branch2b" top: "res4a_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4a_branch2b_relu" type: "ReLU" bottom: "res4a_branch2b" top: "res4a_branch2b" }
+layer { name: "res4a_branch2c" type: "Convolution" bottom: "res4a_branch2b" top: "res4a_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4a_branch2c" type: "BatchNorm" bottom: "res4a_branch2c" top: "res4a_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4a_branch2c" type: "Scale" bottom: "res4a_branch2c" top: "res4a_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4a_branch1" type: "Convolution" bottom: "res3h" top: "res4a_branch1"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 2 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4a_branch1" type: "BatchNorm" bottom: "res4a_branch1" top: "res4a_branch1"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4a_branch1" type: "Scale" bottom: "res4a_branch1" top: "res4a_branch1"
+  scale_param { bias_term: true }
+}
+layer { name: "res4a" type: "Eltwise" bottom: "res4a_branch2c" bottom: "res4a_branch1" top: "res4a"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4a_relu" type: "ReLU" bottom: "res4a" top: "res4a" }
+layer { name: "res4b_branch2a" type: "Convolution" bottom: "res4a" top: "res4b_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4b_branch2a" type: "BatchNorm" bottom: "res4b_branch2a" top: "res4b_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4b_branch2a" type: "Scale" bottom: "res4b_branch2a" top: "res4b_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4b_branch2a_relu" type: "ReLU" bottom: "res4b_branch2a" top: "res4b_branch2a" }
+layer { name: "res4b_branch2b" type: "Convolution" bottom: "res4b_branch2a" top: "res4b_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4b_branch2b" type: "BatchNorm" bottom: "res4b_branch2b" top: "res4b_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4b_branch2b" type: "Scale" bottom: "res4b_branch2b" top: "res4b_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4b_branch2b_relu" type: "ReLU" bottom: "res4b_branch2b" top: "res4b_branch2b" }
+layer { name: "res4b_branch2c" type: "Convolution" bottom: "res4b_branch2b" top: "res4b_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4b_branch2c" type: "BatchNorm" bottom: "res4b_branch2c" top: "res4b_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4b_branch2c" type: "Scale" bottom: "res4b_branch2c" top: "res4b_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4b" type: "Eltwise" bottom: "res4b_branch2c" bottom: "res4a" top: "res4b"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4b_relu" type: "ReLU" bottom: "res4b" top: "res4b" }
+layer { name: "res4c_branch2a" type: "Convolution" bottom: "res4b" top: "res4c_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4c_branch2a" type: "BatchNorm" bottom: "res4c_branch2a" top: "res4c_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4c_branch2a" type: "Scale" bottom: "res4c_branch2a" top: "res4c_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4c_branch2a_relu" type: "ReLU" bottom: "res4c_branch2a" top: "res4c_branch2a" }
+layer { name: "res4c_branch2b" type: "Convolution" bottom: "res4c_branch2a" top: "res4c_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4c_branch2b" type: "BatchNorm" bottom: "res4c_branch2b" top: "res4c_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4c_branch2b" type: "Scale" bottom: "res4c_branch2b" top: "res4c_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4c_branch2b_relu" type: "ReLU" bottom: "res4c_branch2b" top: "res4c_branch2b" }
+layer { name: "res4c_branch2c" type: "Convolution" bottom: "res4c_branch2b" top: "res4c_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4c_branch2c" type: "BatchNorm" bottom: "res4c_branch2c" top: "res4c_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4c_branch2c" type: "Scale" bottom: "res4c_branch2c" top: "res4c_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4c" type: "Eltwise" bottom: "res4c_branch2c" bottom: "res4b" top: "res4c"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4c_relu" type: "ReLU" bottom: "res4c" top: "res4c" }
+layer { name: "res4d_branch2a" type: "Convolution" bottom: "res4c" top: "res4d_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4d_branch2a" type: "BatchNorm" bottom: "res4d_branch2a" top: "res4d_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4d_branch2a" type: "Scale" bottom: "res4d_branch2a" top: "res4d_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4d_branch2a_relu" type: "ReLU" bottom: "res4d_branch2a" top: "res4d_branch2a" }
+layer { name: "res4d_branch2b" type: "Convolution" bottom: "res4d_branch2a" top: "res4d_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4d_branch2b" type: "BatchNorm" bottom: "res4d_branch2b" top: "res4d_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4d_branch2b" type: "Scale" bottom: "res4d_branch2b" top: "res4d_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4d_branch2b_relu" type: "ReLU" bottom: "res4d_branch2b" top: "res4d_branch2b" }
+layer { name: "res4d_branch2c" type: "Convolution" bottom: "res4d_branch2b" top: "res4d_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4d_branch2c" type: "BatchNorm" bottom: "res4d_branch2c" top: "res4d_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4d_branch2c" type: "Scale" bottom: "res4d_branch2c" top: "res4d_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4d" type: "Eltwise" bottom: "res4d_branch2c" bottom: "res4c" top: "res4d"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4d_relu" type: "ReLU" bottom: "res4d" top: "res4d" }
+layer { name: "res4e_branch2a" type: "Convolution" bottom: "res4d" top: "res4e_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4e_branch2a" type: "BatchNorm" bottom: "res4e_branch2a" top: "res4e_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4e_branch2a" type: "Scale" bottom: "res4e_branch2a" top: "res4e_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4e_branch2a_relu" type: "ReLU" bottom: "res4e_branch2a" top: "res4e_branch2a" }
+layer { name: "res4e_branch2b" type: "Convolution" bottom: "res4e_branch2a" top: "res4e_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4e_branch2b" type: "BatchNorm" bottom: "res4e_branch2b" top: "res4e_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4e_branch2b" type: "Scale" bottom: "res4e_branch2b" top: "res4e_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4e_branch2b_relu" type: "ReLU" bottom: "res4e_branch2b" top: "res4e_branch2b" }
+layer { name: "res4e_branch2c" type: "Convolution" bottom: "res4e_branch2b" top: "res4e_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4e_branch2c" type: "BatchNorm" bottom: "res4e_branch2c" top: "res4e_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4e_branch2c" type: "Scale" bottom: "res4e_branch2c" top: "res4e_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4e" type: "Eltwise" bottom: "res4e_branch2c" bottom: "res4d" top: "res4e"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4e_relu" type: "ReLU" bottom: "res4e" top: "res4e" }
+layer { name: "res4f_branch2a" type: "Convolution" bottom: "res4e" top: "res4f_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4f_branch2a" type: "BatchNorm" bottom: "res4f_branch2a" top: "res4f_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4f_branch2a" type: "Scale" bottom: "res4f_branch2a" top: "res4f_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4f_branch2a_relu" type: "ReLU" bottom: "res4f_branch2a" top: "res4f_branch2a" }
+layer { name: "res4f_branch2b" type: "Convolution" bottom: "res4f_branch2a" top: "res4f_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4f_branch2b" type: "BatchNorm" bottom: "res4f_branch2b" top: "res4f_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4f_branch2b" type: "Scale" bottom: "res4f_branch2b" top: "res4f_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4f_branch2b_relu" type: "ReLU" bottom: "res4f_branch2b" top: "res4f_branch2b" }
+layer { name: "res4f_branch2c" type: "Convolution" bottom: "res4f_branch2b" top: "res4f_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4f_branch2c" type: "BatchNorm" bottom: "res4f_branch2c" top: "res4f_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4f_branch2c" type: "Scale" bottom: "res4f_branch2c" top: "res4f_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4f" type: "Eltwise" bottom: "res4f_branch2c" bottom: "res4e" top: "res4f"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4f_relu" type: "ReLU" bottom: "res4f" top: "res4f" }
+layer { name: "res4g_branch2a" type: "Convolution" bottom: "res4f" top: "res4g_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4g_branch2a" type: "BatchNorm" bottom: "res4g_branch2a" top: "res4g_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4g_branch2a" type: "Scale" bottom: "res4g_branch2a" top: "res4g_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4g_branch2a_relu" type: "ReLU" bottom: "res4g_branch2a" top: "res4g_branch2a" }
+layer { name: "res4g_branch2b" type: "Convolution" bottom: "res4g_branch2a" top: "res4g_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4g_branch2b" type: "BatchNorm" bottom: "res4g_branch2b" top: "res4g_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4g_branch2b" type: "Scale" bottom: "res4g_branch2b" top: "res4g_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4g_branch2b_relu" type: "ReLU" bottom: "res4g_branch2b" top: "res4g_branch2b" }
+layer { name: "res4g_branch2c" type: "Convolution" bottom: "res4g_branch2b" top: "res4g_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4g_branch2c" type: "BatchNorm" bottom: "res4g_branch2c" top: "res4g_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4g_branch2c" type: "Scale" bottom: "res4g_branch2c" top: "res4g_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4g" type: "Eltwise" bottom: "res4g_branch2c" bottom: "res4f" top: "res4g"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4g_relu" type: "ReLU" bottom: "res4g" top: "res4g" }
+layer { name: "res4h_branch2a" type: "Convolution" bottom: "res4g" top: "res4h_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4h_branch2a" type: "BatchNorm" bottom: "res4h_branch2a" top: "res4h_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4h_branch2a" type: "Scale" bottom: "res4h_branch2a" top: "res4h_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4h_branch2a_relu" type: "ReLU" bottom: "res4h_branch2a" top: "res4h_branch2a" }
+layer { name: "res4h_branch2b" type: "Convolution" bottom: "res4h_branch2a" top: "res4h_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4h_branch2b" type: "BatchNorm" bottom: "res4h_branch2b" top: "res4h_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4h_branch2b" type: "Scale" bottom: "res4h_branch2b" top: "res4h_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4h_branch2b_relu" type: "ReLU" bottom: "res4h_branch2b" top: "res4h_branch2b" }
+layer { name: "res4h_branch2c" type: "Convolution" bottom: "res4h_branch2b" top: "res4h_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4h_branch2c" type: "BatchNorm" bottom: "res4h_branch2c" top: "res4h_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4h_branch2c" type: "Scale" bottom: "res4h_branch2c" top: "res4h_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4h" type: "Eltwise" bottom: "res4h_branch2c" bottom: "res4g" top: "res4h"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4h_relu" type: "ReLU" bottom: "res4h" top: "res4h" }
+layer { name: "res4i_branch2a" type: "Convolution" bottom: "res4h" top: "res4i_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4i_branch2a" type: "BatchNorm" bottom: "res4i_branch2a" top: "res4i_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4i_branch2a" type: "Scale" bottom: "res4i_branch2a" top: "res4i_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4i_branch2a_relu" type: "ReLU" bottom: "res4i_branch2a" top: "res4i_branch2a" }
+layer { name: "res4i_branch2b" type: "Convolution" bottom: "res4i_branch2a" top: "res4i_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4i_branch2b" type: "BatchNorm" bottom: "res4i_branch2b" top: "res4i_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4i_branch2b" type: "Scale" bottom: "res4i_branch2b" top: "res4i_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4i_branch2b_relu" type: "ReLU" bottom: "res4i_branch2b" top: "res4i_branch2b" }
+layer { name: "res4i_branch2c" type: "Convolution" bottom: "res4i_branch2b" top: "res4i_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4i_branch2c" type: "BatchNorm" bottom: "res4i_branch2c" top: "res4i_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4i_branch2c" type: "Scale" bottom: "res4i_branch2c" top: "res4i_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4i" type: "Eltwise" bottom: "res4i_branch2c" bottom: "res4h" top: "res4i"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4i_relu" type: "ReLU" bottom: "res4i" top: "res4i" }
+layer { name: "res4j_branch2a" type: "Convolution" bottom: "res4i" top: "res4j_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4j_branch2a" type: "BatchNorm" bottom: "res4j_branch2a" top: "res4j_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4j_branch2a" type: "Scale" bottom: "res4j_branch2a" top: "res4j_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4j_branch2a_relu" type: "ReLU" bottom: "res4j_branch2a" top: "res4j_branch2a" }
+layer { name: "res4j_branch2b" type: "Convolution" bottom: "res4j_branch2a" top: "res4j_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4j_branch2b" type: "BatchNorm" bottom: "res4j_branch2b" top: "res4j_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4j_branch2b" type: "Scale" bottom: "res4j_branch2b" top: "res4j_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4j_branch2b_relu" type: "ReLU" bottom: "res4j_branch2b" top: "res4j_branch2b" }
+layer { name: "res4j_branch2c" type: "Convolution" bottom: "res4j_branch2b" top: "res4j_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4j_branch2c" type: "BatchNorm" bottom: "res4j_branch2c" top: "res4j_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4j_branch2c" type: "Scale" bottom: "res4j_branch2c" top: "res4j_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4j" type: "Eltwise" bottom: "res4j_branch2c" bottom: "res4i" top: "res4j"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4j_relu" type: "ReLU" bottom: "res4j" top: "res4j" }
+layer { name: "res4k_branch2a" type: "Convolution" bottom: "res4j" top: "res4k_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4k_branch2a" type: "BatchNorm" bottom: "res4k_branch2a" top: "res4k_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4k_branch2a" type: "Scale" bottom: "res4k_branch2a" top: "res4k_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4k_branch2a_relu" type: "ReLU" bottom: "res4k_branch2a" top: "res4k_branch2a" }
+layer { name: "res4k_branch2b" type: "Convolution" bottom: "res4k_branch2a" top: "res4k_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4k_branch2b" type: "BatchNorm" bottom: "res4k_branch2b" top: "res4k_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4k_branch2b" type: "Scale" bottom: "res4k_branch2b" top: "res4k_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4k_branch2b_relu" type: "ReLU" bottom: "res4k_branch2b" top: "res4k_branch2b" }
+layer { name: "res4k_branch2c" type: "Convolution" bottom: "res4k_branch2b" top: "res4k_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4k_branch2c" type: "BatchNorm" bottom: "res4k_branch2c" top: "res4k_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4k_branch2c" type: "Scale" bottom: "res4k_branch2c" top: "res4k_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4k" type: "Eltwise" bottom: "res4k_branch2c" bottom: "res4j" top: "res4k"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4k_relu" type: "ReLU" bottom: "res4k" top: "res4k" }
+layer { name: "res4l_branch2a" type: "Convolution" bottom: "res4k" top: "res4l_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4l_branch2a" type: "BatchNorm" bottom: "res4l_branch2a" top: "res4l_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4l_branch2a" type: "Scale" bottom: "res4l_branch2a" top: "res4l_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4l_branch2a_relu" type: "ReLU" bottom: "res4l_branch2a" top: "res4l_branch2a" }
+layer { name: "res4l_branch2b" type: "Convolution" bottom: "res4l_branch2a" top: "res4l_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4l_branch2b" type: "BatchNorm" bottom: "res4l_branch2b" top: "res4l_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4l_branch2b" type: "Scale" bottom: "res4l_branch2b" top: "res4l_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4l_branch2b_relu" type: "ReLU" bottom: "res4l_branch2b" top: "res4l_branch2b" }
+layer { name: "res4l_branch2c" type: "Convolution" bottom: "res4l_branch2b" top: "res4l_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4l_branch2c" type: "BatchNorm" bottom: "res4l_branch2c" top: "res4l_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4l_branch2c" type: "Scale" bottom: "res4l_branch2c" top: "res4l_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4l" type: "Eltwise" bottom: "res4l_branch2c" bottom: "res4k" top: "res4l"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4l_relu" type: "ReLU" bottom: "res4l" top: "res4l" }
+layer { name: "res4m_branch2a" type: "Convolution" bottom: "res4l" top: "res4m_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4m_branch2a" type: "BatchNorm" bottom: "res4m_branch2a" top: "res4m_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4m_branch2a" type: "Scale" bottom: "res4m_branch2a" top: "res4m_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4m_branch2a_relu" type: "ReLU" bottom: "res4m_branch2a" top: "res4m_branch2a" }
+layer { name: "res4m_branch2b" type: "Convolution" bottom: "res4m_branch2a" top: "res4m_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4m_branch2b" type: "BatchNorm" bottom: "res4m_branch2b" top: "res4m_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4m_branch2b" type: "Scale" bottom: "res4m_branch2b" top: "res4m_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4m_branch2b_relu" type: "ReLU" bottom: "res4m_branch2b" top: "res4m_branch2b" }
+layer { name: "res4m_branch2c" type: "Convolution" bottom: "res4m_branch2b" top: "res4m_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4m_branch2c" type: "BatchNorm" bottom: "res4m_branch2c" top: "res4m_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4m_branch2c" type: "Scale" bottom: "res4m_branch2c" top: "res4m_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4m" type: "Eltwise" bottom: "res4m_branch2c" bottom: "res4l" top: "res4m"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4m_relu" type: "ReLU" bottom: "res4m" top: "res4m" }
+layer { name: "res4n_branch2a" type: "Convolution" bottom: "res4m" top: "res4n_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4n_branch2a" type: "BatchNorm" bottom: "res4n_branch2a" top: "res4n_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4n_branch2a" type: "Scale" bottom: "res4n_branch2a" top: "res4n_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4n_branch2a_relu" type: "ReLU" bottom: "res4n_branch2a" top: "res4n_branch2a" }
+layer { name: "res4n_branch2b" type: "Convolution" bottom: "res4n_branch2a" top: "res4n_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4n_branch2b" type: "BatchNorm" bottom: "res4n_branch2b" top: "res4n_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4n_branch2b" type: "Scale" bottom: "res4n_branch2b" top: "res4n_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4n_branch2b_relu" type: "ReLU" bottom: "res4n_branch2b" top: "res4n_branch2b" }
+layer { name: "res4n_branch2c" type: "Convolution" bottom: "res4n_branch2b" top: "res4n_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4n_branch2c" type: "BatchNorm" bottom: "res4n_branch2c" top: "res4n_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4n_branch2c" type: "Scale" bottom: "res4n_branch2c" top: "res4n_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4n" type: "Eltwise" bottom: "res4n_branch2c" bottom: "res4m" top: "res4n"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4n_relu" type: "ReLU" bottom: "res4n" top: "res4n" }
+layer { name: "res4o_branch2a" type: "Convolution" bottom: "res4n" top: "res4o_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4o_branch2a" type: "BatchNorm" bottom: "res4o_branch2a" top: "res4o_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4o_branch2a" type: "Scale" bottom: "res4o_branch2a" top: "res4o_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4o_branch2a_relu" type: "ReLU" bottom: "res4o_branch2a" top: "res4o_branch2a" }
+layer { name: "res4o_branch2b" type: "Convolution" bottom: "res4o_branch2a" top: "res4o_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4o_branch2b" type: "BatchNorm" bottom: "res4o_branch2b" top: "res4o_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4o_branch2b" type: "Scale" bottom: "res4o_branch2b" top: "res4o_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4o_branch2b_relu" type: "ReLU" bottom: "res4o_branch2b" top: "res4o_branch2b" }
+layer { name: "res4o_branch2c" type: "Convolution" bottom: "res4o_branch2b" top: "res4o_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4o_branch2c" type: "BatchNorm" bottom: "res4o_branch2c" top: "res4o_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4o_branch2c" type: "Scale" bottom: "res4o_branch2c" top: "res4o_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4o" type: "Eltwise" bottom: "res4o_branch2c" bottom: "res4n" top: "res4o"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4o_relu" type: "ReLU" bottom: "res4o" top: "res4o" }
+layer { name: "res4p_branch2a" type: "Convolution" bottom: "res4o" top: "res4p_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4p_branch2a" type: "BatchNorm" bottom: "res4p_branch2a" top: "res4p_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4p_branch2a" type: "Scale" bottom: "res4p_branch2a" top: "res4p_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4p_branch2a_relu" type: "ReLU" bottom: "res4p_branch2a" top: "res4p_branch2a" }
+layer { name: "res4p_branch2b" type: "Convolution" bottom: "res4p_branch2a" top: "res4p_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4p_branch2b" type: "BatchNorm" bottom: "res4p_branch2b" top: "res4p_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4p_branch2b" type: "Scale" bottom: "res4p_branch2b" top: "res4p_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4p_branch2b_relu" type: "ReLU" bottom: "res4p_branch2b" top: "res4p_branch2b" }
+layer { name: "res4p_branch2c" type: "Convolution" bottom: "res4p_branch2b" top: "res4p_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4p_branch2c" type: "BatchNorm" bottom: "res4p_branch2c" top: "res4p_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4p_branch2c" type: "Scale" bottom: "res4p_branch2c" top: "res4p_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4p" type: "Eltwise" bottom: "res4p_branch2c" bottom: "res4o" top: "res4p"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4p_relu" type: "ReLU" bottom: "res4p" top: "res4p" }
+layer { name: "res4q_branch2a" type: "Convolution" bottom: "res4p" top: "res4q_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4q_branch2a" type: "BatchNorm" bottom: "res4q_branch2a" top: "res4q_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4q_branch2a" type: "Scale" bottom: "res4q_branch2a" top: "res4q_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4q_branch2a_relu" type: "ReLU" bottom: "res4q_branch2a" top: "res4q_branch2a" }
+layer { name: "res4q_branch2b" type: "Convolution" bottom: "res4q_branch2a" top: "res4q_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4q_branch2b" type: "BatchNorm" bottom: "res4q_branch2b" top: "res4q_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4q_branch2b" type: "Scale" bottom: "res4q_branch2b" top: "res4q_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4q_branch2b_relu" type: "ReLU" bottom: "res4q_branch2b" top: "res4q_branch2b" }
+layer { name: "res4q_branch2c" type: "Convolution" bottom: "res4q_branch2b" top: "res4q_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4q_branch2c" type: "BatchNorm" bottom: "res4q_branch2c" top: "res4q_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4q_branch2c" type: "Scale" bottom: "res4q_branch2c" top: "res4q_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4q" type: "Eltwise" bottom: "res4q_branch2c" bottom: "res4p" top: "res4q"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4q_relu" type: "ReLU" bottom: "res4q" top: "res4q" }
+layer { name: "res4r_branch2a" type: "Convolution" bottom: "res4q" top: "res4r_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4r_branch2a" type: "BatchNorm" bottom: "res4r_branch2a" top: "res4r_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4r_branch2a" type: "Scale" bottom: "res4r_branch2a" top: "res4r_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4r_branch2a_relu" type: "ReLU" bottom: "res4r_branch2a" top: "res4r_branch2a" }
+layer { name: "res4r_branch2b" type: "Convolution" bottom: "res4r_branch2a" top: "res4r_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4r_branch2b" type: "BatchNorm" bottom: "res4r_branch2b" top: "res4r_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4r_branch2b" type: "Scale" bottom: "res4r_branch2b" top: "res4r_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4r_branch2b_relu" type: "ReLU" bottom: "res4r_branch2b" top: "res4r_branch2b" }
+layer { name: "res4r_branch2c" type: "Convolution" bottom: "res4r_branch2b" top: "res4r_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4r_branch2c" type: "BatchNorm" bottom: "res4r_branch2c" top: "res4r_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4r_branch2c" type: "Scale" bottom: "res4r_branch2c" top: "res4r_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4r" type: "Eltwise" bottom: "res4r_branch2c" bottom: "res4q" top: "res4r"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4r_relu" type: "ReLU" bottom: "res4r" top: "res4r" }
+layer { name: "res4s_branch2a" type: "Convolution" bottom: "res4r" top: "res4s_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4s_branch2a" type: "BatchNorm" bottom: "res4s_branch2a" top: "res4s_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4s_branch2a" type: "Scale" bottom: "res4s_branch2a" top: "res4s_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4s_branch2a_relu" type: "ReLU" bottom: "res4s_branch2a" top: "res4s_branch2a" }
+layer { name: "res4s_branch2b" type: "Convolution" bottom: "res4s_branch2a" top: "res4s_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4s_branch2b" type: "BatchNorm" bottom: "res4s_branch2b" top: "res4s_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4s_branch2b" type: "Scale" bottom: "res4s_branch2b" top: "res4s_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4s_branch2b_relu" type: "ReLU" bottom: "res4s_branch2b" top: "res4s_branch2b" }
+layer { name: "res4s_branch2c" type: "Convolution" bottom: "res4s_branch2b" top: "res4s_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4s_branch2c" type: "BatchNorm" bottom: "res4s_branch2c" top: "res4s_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4s_branch2c" type: "Scale" bottom: "res4s_branch2c" top: "res4s_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4s" type: "Eltwise" bottom: "res4s_branch2c" bottom: "res4r" top: "res4s"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4s_relu" type: "ReLU" bottom: "res4s" top: "res4s" }
+layer { name: "res4t_branch2a" type: "Convolution" bottom: "res4s" top: "res4t_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4t_branch2a" type: "BatchNorm" bottom: "res4t_branch2a" top: "res4t_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4t_branch2a" type: "Scale" bottom: "res4t_branch2a" top: "res4t_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4t_branch2a_relu" type: "ReLU" bottom: "res4t_branch2a" top: "res4t_branch2a" }
+layer { name: "res4t_branch2b" type: "Convolution" bottom: "res4t_branch2a" top: "res4t_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4t_branch2b" type: "BatchNorm" bottom: "res4t_branch2b" top: "res4t_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4t_branch2b" type: "Scale" bottom: "res4t_branch2b" top: "res4t_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4t_branch2b_relu" type: "ReLU" bottom: "res4t_branch2b" top: "res4t_branch2b" }
+layer { name: "res4t_branch2c" type: "Convolution" bottom: "res4t_branch2b" top: "res4t_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4t_branch2c" type: "BatchNorm" bottom: "res4t_branch2c" top: "res4t_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4t_branch2c" type: "Scale" bottom: "res4t_branch2c" top: "res4t_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4t" type: "Eltwise" bottom: "res4t_branch2c" bottom: "res4s" top: "res4t"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4t_relu" type: "ReLU" bottom: "res4t" top: "res4t" }
+layer { name: "res4u_branch2a" type: "Convolution" bottom: "res4t" top: "res4u_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4u_branch2a" type: "BatchNorm" bottom: "res4u_branch2a" top: "res4u_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4u_branch2a" type: "Scale" bottom: "res4u_branch2a" top: "res4u_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4u_branch2a_relu" type: "ReLU" bottom: "res4u_branch2a" top: "res4u_branch2a" }
+layer { name: "res4u_branch2b" type: "Convolution" bottom: "res4u_branch2a" top: "res4u_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4u_branch2b" type: "BatchNorm" bottom: "res4u_branch2b" top: "res4u_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4u_branch2b" type: "Scale" bottom: "res4u_branch2b" top: "res4u_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4u_branch2b_relu" type: "ReLU" bottom: "res4u_branch2b" top: "res4u_branch2b" }
+layer { name: "res4u_branch2c" type: "Convolution" bottom: "res4u_branch2b" top: "res4u_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4u_branch2c" type: "BatchNorm" bottom: "res4u_branch2c" top: "res4u_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4u_branch2c" type: "Scale" bottom: "res4u_branch2c" top: "res4u_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4u" type: "Eltwise" bottom: "res4u_branch2c" bottom: "res4t" top: "res4u"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4u_relu" type: "ReLU" bottom: "res4u" top: "res4u" }
+layer { name: "res4v_branch2a" type: "Convolution" bottom: "res4u" top: "res4v_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4v_branch2a" type: "BatchNorm" bottom: "res4v_branch2a" top: "res4v_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4v_branch2a" type: "Scale" bottom: "res4v_branch2a" top: "res4v_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4v_branch2a_relu" type: "ReLU" bottom: "res4v_branch2a" top: "res4v_branch2a" }
+layer { name: "res4v_branch2b" type: "Convolution" bottom: "res4v_branch2a" top: "res4v_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4v_branch2b" type: "BatchNorm" bottom: "res4v_branch2b" top: "res4v_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4v_branch2b" type: "Scale" bottom: "res4v_branch2b" top: "res4v_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4v_branch2b_relu" type: "ReLU" bottom: "res4v_branch2b" top: "res4v_branch2b" }
+layer { name: "res4v_branch2c" type: "Convolution" bottom: "res4v_branch2b" top: "res4v_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4v_branch2c" type: "BatchNorm" bottom: "res4v_branch2c" top: "res4v_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4v_branch2c" type: "Scale" bottom: "res4v_branch2c" top: "res4v_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4v" type: "Eltwise" bottom: "res4v_branch2c" bottom: "res4u" top: "res4v"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4v_relu" type: "ReLU" bottom: "res4v" top: "res4v" }
+layer { name: "res4w_branch2a" type: "Convolution" bottom: "res4v" top: "res4w_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4w_branch2a" type: "BatchNorm" bottom: "res4w_branch2a" top: "res4w_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4w_branch2a" type: "Scale" bottom: "res4w_branch2a" top: "res4w_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4w_branch2a_relu" type: "ReLU" bottom: "res4w_branch2a" top: "res4w_branch2a" }
+layer { name: "res4w_branch2b" type: "Convolution" bottom: "res4w_branch2a" top: "res4w_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4w_branch2b" type: "BatchNorm" bottom: "res4w_branch2b" top: "res4w_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4w_branch2b" type: "Scale" bottom: "res4w_branch2b" top: "res4w_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4w_branch2b_relu" type: "ReLU" bottom: "res4w_branch2b" top: "res4w_branch2b" }
+layer { name: "res4w_branch2c" type: "Convolution" bottom: "res4w_branch2b" top: "res4w_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4w_branch2c" type: "BatchNorm" bottom: "res4w_branch2c" top: "res4w_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4w_branch2c" type: "Scale" bottom: "res4w_branch2c" top: "res4w_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4w" type: "Eltwise" bottom: "res4w_branch2c" bottom: "res4v" top: "res4w"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4w_relu" type: "ReLU" bottom: "res4w" top: "res4w" }
+layer { name: "res4x_branch2a" type: "Convolution" bottom: "res4w" top: "res4x_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4x_branch2a" type: "BatchNorm" bottom: "res4x_branch2a" top: "res4x_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4x_branch2a" type: "Scale" bottom: "res4x_branch2a" top: "res4x_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4x_branch2a_relu" type: "ReLU" bottom: "res4x_branch2a" top: "res4x_branch2a" }
+layer { name: "res4x_branch2b" type: "Convolution" bottom: "res4x_branch2a" top: "res4x_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4x_branch2b" type: "BatchNorm" bottom: "res4x_branch2b" top: "res4x_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4x_branch2b" type: "Scale" bottom: "res4x_branch2b" top: "res4x_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4x_branch2b_relu" type: "ReLU" bottom: "res4x_branch2b" top: "res4x_branch2b" }
+layer { name: "res4x_branch2c" type: "Convolution" bottom: "res4x_branch2b" top: "res4x_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4x_branch2c" type: "BatchNorm" bottom: "res4x_branch2c" top: "res4x_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4x_branch2c" type: "Scale" bottom: "res4x_branch2c" top: "res4x_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4x" type: "Eltwise" bottom: "res4x_branch2c" bottom: "res4w" top: "res4x"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4x_relu" type: "ReLU" bottom: "res4x" top: "res4x" }
+layer { name: "res4y_branch2a" type: "Convolution" bottom: "res4x" top: "res4y_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4y_branch2a" type: "BatchNorm" bottom: "res4y_branch2a" top: "res4y_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4y_branch2a" type: "Scale" bottom: "res4y_branch2a" top: "res4y_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4y_branch2a_relu" type: "ReLU" bottom: "res4y_branch2a" top: "res4y_branch2a" }
+layer { name: "res4y_branch2b" type: "Convolution" bottom: "res4y_branch2a" top: "res4y_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4y_branch2b" type: "BatchNorm" bottom: "res4y_branch2b" top: "res4y_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4y_branch2b" type: "Scale" bottom: "res4y_branch2b" top: "res4y_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4y_branch2b_relu" type: "ReLU" bottom: "res4y_branch2b" top: "res4y_branch2b" }
+layer { name: "res4y_branch2c" type: "Convolution" bottom: "res4y_branch2b" top: "res4y_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4y_branch2c" type: "BatchNorm" bottom: "res4y_branch2c" top: "res4y_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4y_branch2c" type: "Scale" bottom: "res4y_branch2c" top: "res4y_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4y" type: "Eltwise" bottom: "res4y_branch2c" bottom: "res4x" top: "res4y"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4y_relu" type: "ReLU" bottom: "res4y" top: "res4y" }
+layer { name: "res4z_branch2a" type: "Convolution" bottom: "res4y" top: "res4z_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4z_branch2a" type: "BatchNorm" bottom: "res4z_branch2a" top: "res4z_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4z_branch2a" type: "Scale" bottom: "res4z_branch2a" top: "res4z_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4z_branch2a_relu" type: "ReLU" bottom: "res4z_branch2a" top: "res4z_branch2a" }
+layer { name: "res4z_branch2b" type: "Convolution" bottom: "res4z_branch2a" top: "res4z_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4z_branch2b" type: "BatchNorm" bottom: "res4z_branch2b" top: "res4z_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4z_branch2b" type: "Scale" bottom: "res4z_branch2b" top: "res4z_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4z_branch2b_relu" type: "ReLU" bottom: "res4z_branch2b" top: "res4z_branch2b" }
+layer { name: "res4z_branch2c" type: "Convolution" bottom: "res4z_branch2b" top: "res4z_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4z_branch2c" type: "BatchNorm" bottom: "res4z_branch2c" top: "res4z_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4z_branch2c" type: "Scale" bottom: "res4z_branch2c" top: "res4z_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4z" type: "Eltwise" bottom: "res4z_branch2c" bottom: "res4y" top: "res4z"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4z_relu" type: "ReLU" bottom: "res4z" top: "res4z" }
+layer { name: "res4aa_branch2a" type: "Convolution" bottom: "res4z" top: "res4aa_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4aa_branch2a" type: "BatchNorm" bottom: "res4aa_branch2a" top: "res4aa_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4aa_branch2a" type: "Scale" bottom: "res4aa_branch2a" top: "res4aa_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4aa_branch2a_relu" type: "ReLU" bottom: "res4aa_branch2a" top: "res4aa_branch2a" }
+layer { name: "res4aa_branch2b" type: "Convolution" bottom: "res4aa_branch2a" top: "res4aa_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4aa_branch2b" type: "BatchNorm" bottom: "res4aa_branch2b" top: "res4aa_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4aa_branch2b" type: "Scale" bottom: "res4aa_branch2b" top: "res4aa_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4aa_branch2b_relu" type: "ReLU" bottom: "res4aa_branch2b" top: "res4aa_branch2b" }
+layer { name: "res4aa_branch2c" type: "Convolution" bottom: "res4aa_branch2b" top: "res4aa_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4aa_branch2c" type: "BatchNorm" bottom: "res4aa_branch2c" top: "res4aa_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4aa_branch2c" type: "Scale" bottom: "res4aa_branch2c" top: "res4aa_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4aa" type: "Eltwise" bottom: "res4aa_branch2c" bottom: "res4z" top: "res4aa"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4aa_relu" type: "ReLU" bottom: "res4aa" top: "res4aa" }
+layer { name: "res4ab_branch2a" type: "Convolution" bottom: "res4aa" top: "res4ab_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ab_branch2a" type: "BatchNorm" bottom: "res4ab_branch2a" top: "res4ab_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ab_branch2a" type: "Scale" bottom: "res4ab_branch2a" top: "res4ab_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ab_branch2a_relu" type: "ReLU" bottom: "res4ab_branch2a" top: "res4ab_branch2a" }
+layer { name: "res4ab_branch2b" type: "Convolution" bottom: "res4ab_branch2a" top: "res4ab_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ab_branch2b" type: "BatchNorm" bottom: "res4ab_branch2b" top: "res4ab_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ab_branch2b" type: "Scale" bottom: "res4ab_branch2b" top: "res4ab_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ab_branch2b_relu" type: "ReLU" bottom: "res4ab_branch2b" top: "res4ab_branch2b" }
+layer { name: "res4ab_branch2c" type: "Convolution" bottom: "res4ab_branch2b" top: "res4ab_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ab_branch2c" type: "BatchNorm" bottom: "res4ab_branch2c" top: "res4ab_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ab_branch2c" type: "Scale" bottom: "res4ab_branch2c" top: "res4ab_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ab" type: "Eltwise" bottom: "res4ab_branch2c" bottom: "res4aa" top: "res4ab"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4ab_relu" type: "ReLU" bottom: "res4ab" top: "res4ab" }
+layer { name: "res4ac_branch2a" type: "Convolution" bottom: "res4ab" top: "res4ac_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ac_branch2a" type: "BatchNorm" bottom: "res4ac_branch2a" top: "res4ac_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ac_branch2a" type: "Scale" bottom: "res4ac_branch2a" top: "res4ac_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ac_branch2a_relu" type: "ReLU" bottom: "res4ac_branch2a" top: "res4ac_branch2a" }
+layer { name: "res4ac_branch2b" type: "Convolution" bottom: "res4ac_branch2a" top: "res4ac_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ac_branch2b" type: "BatchNorm" bottom: "res4ac_branch2b" top: "res4ac_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ac_branch2b" type: "Scale" bottom: "res4ac_branch2b" top: "res4ac_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ac_branch2b_relu" type: "ReLU" bottom: "res4ac_branch2b" top: "res4ac_branch2b" }
+layer { name: "res4ac_branch2c" type: "Convolution" bottom: "res4ac_branch2b" top: "res4ac_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ac_branch2c" type: "BatchNorm" bottom: "res4ac_branch2c" top: "res4ac_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ac_branch2c" type: "Scale" bottom: "res4ac_branch2c" top: "res4ac_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ac" type: "Eltwise" bottom: "res4ac_branch2c" bottom: "res4ab" top: "res4ac"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4ac_relu" type: "ReLU" bottom: "res4ac" top: "res4ac" }
+layer { name: "res4ad_branch2a" type: "Convolution" bottom: "res4ac" top: "res4ad_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ad_branch2a" type: "BatchNorm" bottom: "res4ad_branch2a" top: "res4ad_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ad_branch2a" type: "Scale" bottom: "res4ad_branch2a" top: "res4ad_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ad_branch2a_relu" type: "ReLU" bottom: "res4ad_branch2a" top: "res4ad_branch2a" }
+layer { name: "res4ad_branch2b" type: "Convolution" bottom: "res4ad_branch2a" top: "res4ad_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ad_branch2b" type: "BatchNorm" bottom: "res4ad_branch2b" top: "res4ad_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ad_branch2b" type: "Scale" bottom: "res4ad_branch2b" top: "res4ad_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ad_branch2b_relu" type: "ReLU" bottom: "res4ad_branch2b" top: "res4ad_branch2b" }
+layer { name: "res4ad_branch2c" type: "Convolution" bottom: "res4ad_branch2b" top: "res4ad_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ad_branch2c" type: "BatchNorm" bottom: "res4ad_branch2c" top: "res4ad_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ad_branch2c" type: "Scale" bottom: "res4ad_branch2c" top: "res4ad_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ad" type: "Eltwise" bottom: "res4ad_branch2c" bottom: "res4ac" top: "res4ad"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4ad_relu" type: "ReLU" bottom: "res4ad" top: "res4ad" }
+layer { name: "res4ae_branch2a" type: "Convolution" bottom: "res4ad" top: "res4ae_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ae_branch2a" type: "BatchNorm" bottom: "res4ae_branch2a" top: "res4ae_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ae_branch2a" type: "Scale" bottom: "res4ae_branch2a" top: "res4ae_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ae_branch2a_relu" type: "ReLU" bottom: "res4ae_branch2a" top: "res4ae_branch2a" }
+layer { name: "res4ae_branch2b" type: "Convolution" bottom: "res4ae_branch2a" top: "res4ae_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ae_branch2b" type: "BatchNorm" bottom: "res4ae_branch2b" top: "res4ae_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ae_branch2b" type: "Scale" bottom: "res4ae_branch2b" top: "res4ae_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ae_branch2b_relu" type: "ReLU" bottom: "res4ae_branch2b" top: "res4ae_branch2b" }
+layer { name: "res4ae_branch2c" type: "Convolution" bottom: "res4ae_branch2b" top: "res4ae_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ae_branch2c" type: "BatchNorm" bottom: "res4ae_branch2c" top: "res4ae_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ae_branch2c" type: "Scale" bottom: "res4ae_branch2c" top: "res4ae_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ae" type: "Eltwise" bottom: "res4ae_branch2c" bottom: "res4ad" top: "res4ae"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4ae_relu" type: "ReLU" bottom: "res4ae" top: "res4ae" }
+layer { name: "res4af_branch2a" type: "Convolution" bottom: "res4ae" top: "res4af_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4af_branch2a" type: "BatchNorm" bottom: "res4af_branch2a" top: "res4af_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4af_branch2a" type: "Scale" bottom: "res4af_branch2a" top: "res4af_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4af_branch2a_relu" type: "ReLU" bottom: "res4af_branch2a" top: "res4af_branch2a" }
+layer { name: "res4af_branch2b" type: "Convolution" bottom: "res4af_branch2a" top: "res4af_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4af_branch2b" type: "BatchNorm" bottom: "res4af_branch2b" top: "res4af_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4af_branch2b" type: "Scale" bottom: "res4af_branch2b" top: "res4af_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4af_branch2b_relu" type: "ReLU" bottom: "res4af_branch2b" top: "res4af_branch2b" }
+layer { name: "res4af_branch2c" type: "Convolution" bottom: "res4af_branch2b" top: "res4af_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4af_branch2c" type: "BatchNorm" bottom: "res4af_branch2c" top: "res4af_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4af_branch2c" type: "Scale" bottom: "res4af_branch2c" top: "res4af_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4af" type: "Eltwise" bottom: "res4af_branch2c" bottom: "res4ae" top: "res4af"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4af_relu" type: "ReLU" bottom: "res4af" top: "res4af" }
+layer { name: "res4ag_branch2a" type: "Convolution" bottom: "res4af" top: "res4ag_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ag_branch2a" type: "BatchNorm" bottom: "res4ag_branch2a" top: "res4ag_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ag_branch2a" type: "Scale" bottom: "res4ag_branch2a" top: "res4ag_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ag_branch2a_relu" type: "ReLU" bottom: "res4ag_branch2a" top: "res4ag_branch2a" }
+layer { name: "res4ag_branch2b" type: "Convolution" bottom: "res4ag_branch2a" top: "res4ag_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ag_branch2b" type: "BatchNorm" bottom: "res4ag_branch2b" top: "res4ag_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ag_branch2b" type: "Scale" bottom: "res4ag_branch2b" top: "res4ag_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ag_branch2b_relu" type: "ReLU" bottom: "res4ag_branch2b" top: "res4ag_branch2b" }
+layer { name: "res4ag_branch2c" type: "Convolution" bottom: "res4ag_branch2b" top: "res4ag_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ag_branch2c" type: "BatchNorm" bottom: "res4ag_branch2c" top: "res4ag_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ag_branch2c" type: "Scale" bottom: "res4ag_branch2c" top: "res4ag_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ag" type: "Eltwise" bottom: "res4ag_branch2c" bottom: "res4af" top: "res4ag"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4ag_relu" type: "ReLU" bottom: "res4ag" top: "res4ag" }
+layer { name: "res4ah_branch2a" type: "Convolution" bottom: "res4ag" top: "res4ah_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ah_branch2a" type: "BatchNorm" bottom: "res4ah_branch2a" top: "res4ah_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ah_branch2a" type: "Scale" bottom: "res4ah_branch2a" top: "res4ah_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ah_branch2a_relu" type: "ReLU" bottom: "res4ah_branch2a" top: "res4ah_branch2a" }
+layer { name: "res4ah_branch2b" type: "Convolution" bottom: "res4ah_branch2a" top: "res4ah_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ah_branch2b" type: "BatchNorm" bottom: "res4ah_branch2b" top: "res4ah_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ah_branch2b" type: "Scale" bottom: "res4ah_branch2b" top: "res4ah_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ah_branch2b_relu" type: "ReLU" bottom: "res4ah_branch2b" top: "res4ah_branch2b" }
+layer { name: "res4ah_branch2c" type: "Convolution" bottom: "res4ah_branch2b" top: "res4ah_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ah_branch2c" type: "BatchNorm" bottom: "res4ah_branch2c" top: "res4ah_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ah_branch2c" type: "Scale" bottom: "res4ah_branch2c" top: "res4ah_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ah" type: "Eltwise" bottom: "res4ah_branch2c" bottom: "res4ag" top: "res4ah"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4ah_relu" type: "ReLU" bottom: "res4ah" top: "res4ah" }
+layer { name: "res4ai_branch2a" type: "Convolution" bottom: "res4ah" top: "res4ai_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ai_branch2a" type: "BatchNorm" bottom: "res4ai_branch2a" top: "res4ai_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ai_branch2a" type: "Scale" bottom: "res4ai_branch2a" top: "res4ai_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ai_branch2a_relu" type: "ReLU" bottom: "res4ai_branch2a" top: "res4ai_branch2a" }
+layer { name: "res4ai_branch2b" type: "Convolution" bottom: "res4ai_branch2a" top: "res4ai_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ai_branch2b" type: "BatchNorm" bottom: "res4ai_branch2b" top: "res4ai_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ai_branch2b" type: "Scale" bottom: "res4ai_branch2b" top: "res4ai_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ai_branch2b_relu" type: "ReLU" bottom: "res4ai_branch2b" top: "res4ai_branch2b" }
+layer { name: "res4ai_branch2c" type: "Convolution" bottom: "res4ai_branch2b" top: "res4ai_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4ai_branch2c" type: "BatchNorm" bottom: "res4ai_branch2c" top: "res4ai_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4ai_branch2c" type: "Scale" bottom: "res4ai_branch2c" top: "res4ai_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4ai" type: "Eltwise" bottom: "res4ai_branch2c" bottom: "res4ah" top: "res4ai"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4ai_relu" type: "ReLU" bottom: "res4ai" top: "res4ai" }
+layer { name: "res4aj_branch2a" type: "Convolution" bottom: "res4ai" top: "res4aj_branch2a"
+  convolution_param {
+    num_output: 256 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4aj_branch2a" type: "BatchNorm" bottom: "res4aj_branch2a" top: "res4aj_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4aj_branch2a" type: "Scale" bottom: "res4aj_branch2a" top: "res4aj_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res4aj_branch2a_relu" type: "ReLU" bottom: "res4aj_branch2a" top: "res4aj_branch2a" }
+layer { name: "res4aj_branch2b" type: "Convolution" bottom: "res4aj_branch2a" top: "res4aj_branch2b"
+  convolution_param {
+    num_output: 256 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4aj_branch2b" type: "BatchNorm" bottom: "res4aj_branch2b" top: "res4aj_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4aj_branch2b" type: "Scale" bottom: "res4aj_branch2b" top: "res4aj_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res4aj_branch2b_relu" type: "ReLU" bottom: "res4aj_branch2b" top: "res4aj_branch2b" }
+layer { name: "res4aj_branch2c" type: "Convolution" bottom: "res4aj_branch2b" top: "res4aj_branch2c"
+  convolution_param {
+    num_output: 1024 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn4aj_branch2c" type: "BatchNorm" bottom: "res4aj_branch2c" top: "res4aj_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale4aj_branch2c" type: "Scale" bottom: "res4aj_branch2c" top: "res4aj_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res4aj" type: "Eltwise" bottom: "res4aj_branch2c" bottom: "res4ai" top: "res4aj"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res4aj_relu" type: "ReLU" bottom: "res4aj" top: "res4aj" }
+layer { name: "res5a_branch2a" type: "Convolution" bottom: "res4aj" top: "res5a_branch2a"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 2 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn5a_branch2a" type: "BatchNorm" bottom: "res5a_branch2a" top: "res5a_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale5a_branch2a" type: "Scale" bottom: "res5a_branch2a" top: "res5a_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res5a_branch2a_relu" type: "ReLU" bottom: "res5a_branch2a" top: "res5a_branch2a" }
+layer { name: "res5a_branch2b" type: "Convolution" bottom: "res5a_branch2a" top: "res5a_branch2b"
+  convolution_param {
+    num_output: 512 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn5a_branch2b" type: "BatchNorm" bottom: "res5a_branch2b" top: "res5a_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale5a_branch2b" type: "Scale" bottom: "res5a_branch2b" top: "res5a_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res5a_branch2b_relu" type: "ReLU" bottom: "res5a_branch2b" top: "res5a_branch2b" }
+layer { name: "res5a_branch2c" type: "Convolution" bottom: "res5a_branch2b" top: "res5a_branch2c"
+  convolution_param {
+    num_output: 2048 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn5a_branch2c" type: "BatchNorm" bottom: "res5a_branch2c" top: "res5a_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale5a_branch2c" type: "Scale" bottom: "res5a_branch2c" top: "res5a_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res5a_branch1" type: "Convolution" bottom: "res4aj" top: "res5a_branch1"
+  convolution_param {
+    num_output: 2048 kernel_size: 1 stride: 2 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn5a_branch1" type: "BatchNorm" bottom: "res5a_branch1" top: "res5a_branch1"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale5a_branch1" type: "Scale" bottom: "res5a_branch1" top: "res5a_branch1"
+  scale_param { bias_term: true }
+}
+layer { name: "res5a" type: "Eltwise" bottom: "res5a_branch2c" bottom: "res5a_branch1" top: "res5a"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res5a_relu" type: "ReLU" bottom: "res5a" top: "res5a" }
+layer { name: "res5b_branch2a" type: "Convolution" bottom: "res5a" top: "res5b_branch2a"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn5b_branch2a" type: "BatchNorm" bottom: "res5b_branch2a" top: "res5b_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale5b_branch2a" type: "Scale" bottom: "res5b_branch2a" top: "res5b_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res5b_branch2a_relu" type: "ReLU" bottom: "res5b_branch2a" top: "res5b_branch2a" }
+layer { name: "res5b_branch2b" type: "Convolution" bottom: "res5b_branch2a" top: "res5b_branch2b"
+  convolution_param {
+    num_output: 512 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn5b_branch2b" type: "BatchNorm" bottom: "res5b_branch2b" top: "res5b_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale5b_branch2b" type: "Scale" bottom: "res5b_branch2b" top: "res5b_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res5b_branch2b_relu" type: "ReLU" bottom: "res5b_branch2b" top: "res5b_branch2b" }
+layer { name: "res5b_branch2c" type: "Convolution" bottom: "res5b_branch2b" top: "res5b_branch2c"
+  convolution_param {
+    num_output: 2048 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn5b_branch2c" type: "BatchNorm" bottom: "res5b_branch2c" top: "res5b_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale5b_branch2c" type: "Scale" bottom: "res5b_branch2c" top: "res5b_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res5b" type: "Eltwise" bottom: "res5b_branch2c" bottom: "res5a" top: "res5b"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res5b_relu" type: "ReLU" bottom: "res5b" top: "res5b" }
+layer { name: "res5c_branch2a" type: "Convolution" bottom: "res5b" top: "res5c_branch2a"
+  convolution_param {
+    num_output: 512 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn5c_branch2a" type: "BatchNorm" bottom: "res5c_branch2a" top: "res5c_branch2a"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale5c_branch2a" type: "Scale" bottom: "res5c_branch2a" top: "res5c_branch2a"
+  scale_param { bias_term: true }
+}
+layer { name: "res5c_branch2a_relu" type: "ReLU" bottom: "res5c_branch2a" top: "res5c_branch2a" }
+layer { name: "res5c_branch2b" type: "Convolution" bottom: "res5c_branch2a" top: "res5c_branch2b"
+  convolution_param {
+    num_output: 512 kernel_size: 3 stride: 1 pad: 1
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn5c_branch2b" type: "BatchNorm" bottom: "res5c_branch2b" top: "res5c_branch2b"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale5c_branch2b" type: "Scale" bottom: "res5c_branch2b" top: "res5c_branch2b"
+  scale_param { bias_term: true }
+}
+layer { name: "res5c_branch2b_relu" type: "ReLU" bottom: "res5c_branch2b" top: "res5c_branch2b" }
+layer { name: "res5c_branch2c" type: "Convolution" bottom: "res5c_branch2b" top: "res5c_branch2c"
+  convolution_param {
+    num_output: 2048 kernel_size: 1 stride: 1 pad: 0
+    bias_term: false
+    weight_filler { type: "msra" }
+  }
+}
+layer { name: "bn5c_branch2c" type: "BatchNorm" bottom: "res5c_branch2c" top: "res5c_branch2c"
+  batch_norm_param { use_global_stats: true eps: 1.0e-05 }
+}
+layer { name: "scale5c_branch2c" type: "Scale" bottom: "res5c_branch2c" top: "res5c_branch2c"
+  scale_param { bias_term: true }
+}
+layer { name: "res5c" type: "Eltwise" bottom: "res5c_branch2c" bottom: "res5b" top: "res5c"
+  eltwise_param { operation: SUM }
+}
+layer { name: "res5c_relu" type: "ReLU" bottom: "res5c" top: "res5c" }
+layer { name: "pool5-7x7_s1" type: "Pooling" bottom: "res5c" top: "pool5-7x7_s1"
+  pooling_param { pool: AVE global_pooling: true }
+}
+layer { name: "fc365" type: "InnerProduct" bottom: "pool5-7x7_s1" top: "fc365"
+  inner_product_param { num_output: 365 weight_filler { type: "msra" } bias_term: true }
+}
+layer { name: "prob" type: "Softmax" bottom: "fc365" top: "prob" }

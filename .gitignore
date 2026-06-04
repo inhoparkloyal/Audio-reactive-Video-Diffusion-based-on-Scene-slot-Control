@@ -1,0 +1,52 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.env
+
+# Codex/local backups
+.codex_backup/
+
+# Large datasets, model weights, and generated bundles
+data/
+place_365/
+output/
+gpt_bundles_random100/
+eval_ctrl_audio/
+eval_ia/
+eval_plots/
+gpt_scores*/
+out/
+out_v*/
+paper/
+viz_reports/
+*.jsonl
+*.tar
+*.zip
+*.7z
+*.pt
+*.pth
+*.pth.tar
+*.t7
+*.caffemodel
+*.ckpt
+*.safetensors
+
+# Generated media outputs
+output.png
+sync_grouped_top10.png
+viz_*.png
+*.mp4
+*.mov
+*.avi
+*.wav
+*.mp3
+*.flac
